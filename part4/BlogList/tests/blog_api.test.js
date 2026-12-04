@@ -41,7 +41,7 @@ test('verify unique identifier', async () => {
 
 test('verify creation of a new blog',async () => {
   const newBlog = {
-    title:'a saga de um viado',
+    title:'a saga de um velho',
     author:'rodrigo magalhaes',
     url:'broxadasemsinistra.com',
     likes:'0'
@@ -57,7 +57,26 @@ test('verify creation of a new blog',async () => {
   assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length + 1)
 
   const titles = blogsAtEnd.map(n => n.title)
-  assert(titles.includes('a saga de um viado'))
+  assert(titles.includes('a saga de um velho'))
+})
+
+test('verify blank likes equal blog with zero likes', async () => {
+  const newBlog = {
+    title: 'a saga de um velho 2',
+    author: 'rodrigo magal',
+    url: 'broxada.com'
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(201)
+    .expect('Content-Type',/application\/json/)
+
+    const blogsAtEnd = await helper.blogsInDb()
+    const newestPost = blogsAtEnd.find((lookingFor) => lookingFor.title.includes('a saga de um velho 2'))
+    console.log('newest post on the db: ', newestPost)
+    assert.strictEqual(0,newestPost.likes)
 })
 
 after(async () => {
