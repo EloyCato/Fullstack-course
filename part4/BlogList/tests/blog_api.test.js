@@ -79,6 +79,23 @@ test('verify blank likes equal blog with zero likes', async () => {
     assert.strictEqual(0,newestPost.likes)
 })
 
+test('verify blank title and author responds with 400 bad request', async () => {
+  const newBlog = {
+    title:'magal 2',
+    author:'magal',
+    likes:55
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlog)
+    .expect(400)
+
+    const blogsAtEnd = await helper.blogsInDb()
+
+    assert.strictEqual(blogsAtEnd.length,helper.initialBlogs.length)
+})
+
 after(async () => {
   await mongoose.connection.close()
 })

@@ -3,14 +3,14 @@ const Blog = require('../models/blog')
 const initialBlogs = [
   {
     title: 'HTML is easy',
-    author: 'zzzz',
-    url: 'viado.com',
+    author: 'zzzzzz',
+    url: 'www.viado.com',
     likes: 12
   },
   {
     title: 'maluco beleza',
-    author: 'xxxxx',
-    url: 'magalzão.com',
+    author: 'xxxxxxx',
+    url: 'www.magalzao.com',
     likes: 13
   }
 ]
