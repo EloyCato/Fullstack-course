@@ -32,33 +32,31 @@ blogsRouter.post('/', async (request, response, next) => {
   response.status(201).json(savedBlog)
 })
 
-/*
-blogRouter.delete('/:id', (request, response, next) => {
-  Blog.findByIdAndDelete(request.params.id)
-    .then(() => {
-      response.status(204).end()
-    })
-    .catch(error => next(error))
+
+blogsRouter.delete('/:id', async (request, response, next) => {
+
+  await Blog.findByIdAndDelete(request.params.id)
+  response.status(204).end()
 })
 
-blogRouter.put('/:id', (request, response, next) => {
-  const { content, important } = request.body
+blogsRouter.put('/:id', async (request, response, next) => {
+  const { title, author, url, likes } = request.body
 
-  Blog.findById(request.params.id)
-    .then(Blog => {
-      if (!Blog) {
-        return response.status(404).end()
-      }
+  const blog = await Blog.findById(request.params.id)
+  
+  if (!blog) {
+    return response.status(404).end()
+  }
+  
+  blog.title = title
+  blog.author = author
+  blog.url = url
+  blog.likes = likes || 0
 
-      Blog.content = content
-      Blog.important = important
+  const updatedBlog = await blog.save()
+  response.json(updatedBlog)
 
-      return Blog.save().then((updatedBlog) => {
-        response.json(updatedBlog)
-      })
-    })
-    .catch(error => next(error))
 })
-*/
+
 
 module.exports = blogsRouter
