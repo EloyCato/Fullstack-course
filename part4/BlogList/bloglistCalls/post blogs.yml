@@ -1,10 +1,14 @@
 info:
   name: post blogs
   type: http
+  seq: 1
 
 http:
   method: POST
   url: http://localhost:3001/api/blogs
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im1hbm9lbCBnb21lcyIsImlkIjoiNmIyMDVhYTRlYzc3NGJmNjkwOTk3MzQ1IiwiaWF0IjoxNzk3MzA0MDkwLCJleHAiOjE3OTczMDc2OTB9.bnFrR810omjZ3QdOVhjOD9W4x3OM7Omw4MbD-CWWWhg
   body:
     type: json
     data: |-
@@ -14,10 +18,10 @@ http:
         "url":"viado.com",
         "likes":"12"
       }
-  auth: inherit
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

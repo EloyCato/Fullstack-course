@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken')
-const bcrytp = require('bcrypt')
+const bcrytpjs = require('bcryptjs')
 const loginRouter = require('express').Router()
 const User = require('../models/user')
 
@@ -10,7 +10,7 @@ loginRouter.post('/', async(request, response) => {
     const { username, password } = request.body
 
     const user = await User.findOne({ username })
-    const passwordCorrect = user === null ? false : await bcrytp.compare(password, user.passwordHash)
+    const passwordCorrect = user === null ? false : await bcrytpjs.compare(password, user.passwordHash)
 
     if(!(user && passwordCorrect)){
         return response.status(401).json({
