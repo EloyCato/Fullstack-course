@@ -59,6 +59,26 @@ blogsRouter.post('/', async (request, response, next) => {
 
 
 blogsRouter.delete('/:id', async (request, response, next) => {
+  const toBeDeleted = await Blog.findById(request.params.id)
+
+  const decodedToken = jwt.verify(request.token, process.env.SECRET)
+    
+  if(!decodedToken.id){
+    return response.status(401).json({error: 'token invalid'})
+  }
+
+  const user = await User.findById(decodedToken.id)
+
+  if(!user){
+    return response.status(400).json({error: 'UserId missing or not valid'})
+  }
+
+  console.log('id criador do post:', user.id)
+  console.log('id decriptado pelo token', toBeDeleted.user)
+
+  if(user.id.toString() !== toBeDeleted.user.toString()){
+    return response.status(401).json({error: 'user not authorized to delete post'})
+  }
 
   await Blog.findByIdAndDelete(request.params.id)
   response.status(204).end()

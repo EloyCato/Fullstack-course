@@ -1,0 +1,18 @@
+info:
+  name: delete a blog
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: http://localhost:3001/api/blogs/6b20af5b1bf0736097fb9034
+  headers:
+    - name: Authorization
+      value: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJvb3QiLCJpZCI6IjZiMTg5MGYxZDMzYTI3YWI2N2M2ZGYwOCIsImlhdCI6MTc5NzQ2OTA5NywiZXhwIjoxNzk3NDcyNjk3fQ.eO-rssZzqtNSa94RR9wxrybUaXUSaD4TouBg1MUJE7o
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
