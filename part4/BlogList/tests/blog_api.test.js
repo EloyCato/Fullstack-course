@@ -4,28 +4,33 @@ const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
 const Blog = require('../models/blog')
+const User = require('../models/user')
 const helper = require('./test_helper')
 
 const api = supertest(app)
 
 beforeEach(async ()=> {
   await Blog.deleteMany({})
+  await User.deleteMany({})
 
   await Blog.insertMany(helper.initialBlogs)
+  await api.post('/api/users').send({
+      username: "abadinome",
+      name: 'adiburai',
+      password: "naxumeros"
+    })
 })
 
 describe('getting blogs', () => {
 
   test('blogs are returned as json', async () => {
+   /*  const capturing =  */
     await api
       .get('/api/blogs')
       .expect(200)
       .expect('Content-Type',/application\/json/)
-  })
 
-  test('application returns the correct amount of blog posts', async () => {
-    const response = await api.get('/api/blogs')
-    assert.strictEqual(response.body.length, helper.initialBlogs.length)
+      //console.log('what weve captured', capturing.body)
   })
 
   test('application returns the correct amount of blog posts', async () => {
@@ -44,6 +49,7 @@ describe('getting blogs', () => {
 
 describe('creation of a blog',() => {
   test('verify creation of a new blog',async () => {
+    
     const newBlog = {
       title:'a saga de um velho',
       author:'rodrigo magalhaes',
@@ -51,9 +57,26 @@ describe('creation of a blog',() => {
       likes:'0'
     }
 
+    console.log("blog to be added: ", newBlog)
+
+    const userToLog = {
+      username: "abadinome",
+      password: "naxumeros"
+    }
+
+    console.log('trying to log with: ', userToLog)
+    
+    const loggingIn = await api
+      .post('/api/login')
+      .send(userToLog)
+      .expect(200)
+
+    console.log("logged In token: ", loggingIn.body.token)
+
     await api
       .post('/api/blogs')
       .send(newBlog)
+      .set('Authorization', `Bearer ${loggingIn.body.token}`)
       .expect(201)
       .expect('Content-Type',/application\/json/)
 
@@ -64,22 +87,24 @@ describe('creation of a blog',() => {
     assert(titles.includes('a saga de um velho'))
   })
 
-  test('verify blank likes equal blog with zero likes', async () => {
+  test('verify invalid token tries to post a blog', async () => {
     const newBlog = {
       title: 'a saga de um velho 2',
       author: 'rodrigo magal',
-      url: 'broxada.com'
+      url: 'broxada.com',
+      likes: 23
     }
+
 
     await api
       .post('/api/blogs')
       .send(newBlog)
-      .expect(201)
-      .expect('Content-Type',/application\/json/)
+      .set('Authorization','Bearer anythingInPlaceOfaValidToken')
+      .expect(401)
 
       const blogsAtEnd = await helper.blogsInDb()
-      const newestPost = blogsAtEnd.find((lookingFor) => lookingFor.title.includes('a saga de um velho 2'))
-      assert.strictEqual(0,newestPost.likes)
+
+      assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length)
   })
 
   test('verify blank title and author responds with 400 bad request', async () => {
@@ -89,9 +114,20 @@ describe('creation of a blog',() => {
       likes:55
     }
 
+    const userToLog = {
+      username: "abadinome",
+      password: "naxumeros"
+    }
+
+    const loggingIn = await api
+      .post('/api/login')
+      .send(userToLog)
+      .expect(200)
+
     await api
       .post('/api/blogs')
       .send(newBlog)
+      .set('Authorization', `Bearer ${loggingIn.body.token}`)
       .expect(400)
 
       const blogsAtEnd = await helper.blogsInDb()

@@ -8,15 +8,15 @@ http:
   url: http://localhost:3001/api/blogs
   headers:
     - name: Authorization
-      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im1hbm9lbCBnb21lcyIsImlkIjoiNmIyMDVhYTRlYzc3NGJmNjkwOTk3MzQ1IiwiaWF0IjoxNzk3MzA0MDkwLCJleHAiOjE3OTczMDc2OTB9.bnFrR810omjZ3QdOVhjOD9W4x3OM7Omw4MbD-CWWWhg
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJvb3QiLCJpZCI6IjZiMTg5MGYxZDMzYTI3YWI2N2M2ZGYwOCIsImlhdCI6MTc5NzUyNDkzNCwiZXhwIjoxNzk3NTI4NTM0fQ.GjRAnEJrjGoRf9FPixFhXYpTokLZocyLC_MmmpvdrYs
   body:
     type: json
     data: |-
       {
-        "title":"a sea",
-        "author":"robson",
-        "url":"viado.com",
-        "likes":"12"
+        "title":"calculo 2",
+        "author":"rooooot",
+        "url":"calculus.com",
+        "likes":"1"
       }
 
 settings:
